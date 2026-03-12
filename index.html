@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Divide &amp; Conquer Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <header>
+    <div class="header-content">
+      <h1>Divide <span class="amp">&amp;</span> Conquer</h1>
+      <p class="subtitle">Step-by-step algorithm visualizer with complexity analysis</p>
+    </div>
+  </header>
+
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-target="mergesort">
+      <span class="tab-num">01</span> Merge Sort
+    </button>
+    <button class="tab-btn" data-target="quicksort">
+      <span class="tab-num">02</span> Quick Sort
+    </button>
+    <button class="tab-btn" data-target="minmax">
+      <span class="tab-num">03</span> Min &amp; Max
+    </button>
+    <button class="tab-btn" data-target="subarray">
+      <span class="tab-num">04</span> Largest Subarray
+    </button>
+  </nav>
+
+  <main>
+
+    <!--  MERGE SORT  -->
+    <section id="mergesort" class="algo-section active">
+      <div class="section-header">
+        <div class="title-block">
+          <h2>Merge Sort</h2>
+          <p class="algo-desc">Recursively splits the array in half, sorts each half, then merges them back in sorted order.</p>
+        </div>
+        <div class="complexity-card">
+          <div class="recurrence">T(n) = 2T(n/2) + Θ(n)</div>
+          <div class="tags">
+            <span class="tag green">Best: Ω(n log n)</span>
+            <span class="tag yellow">Avg: Θ(n log n)</span>
+            <span class="tag red">Worst: O(n log n)</span>
+            <span class="tag blue">Space: O(n)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="three-steps">
+        <div class="step-card s-divide">
+          <div class="step-icon">÷</div>
+          <h4>Divide</h4>
+          <p>Split at midpoint <code>mid = (l+r)/2</code> into two halves recursively until each subarray has 1 element.</p>
+        </div>
+        <div class="step-card s-conquer">
+          <div class="step-icon">✦</div>
+          <h4>Conquer</h4>
+          <p>A single element is trivially sorted. Recursion bottoms out at <code>l ≥ r</code>. No work needed at base case.</p>
+        </div>
+        <div class="step-card s-combine">
+          <div class="step-icon">⊕</div>
+          <h4>Combine</h4>
+          <p>Merge two sorted halves using two pointers — compare and pick the smaller. Costs Θ(n) per level × log n levels.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn-secondary" id="ms-gen">⟳ New Array</button>
+        <button class="btn-primary" id="ms-play">▶ Start</button>
+        <button class="btn-secondary" id="ms-reset">↺ Reset</button>
+        <div class="speed-control">
+          <label>Speed</label>
+          <input type="range" id="ms-speed" min="100" max="1800" value="700" step="100"/>
+          <span id="ms-speed-val">700ms</span>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><span class="dot" style="background:#4ade80"></span>Sorted</span>
+        <span><span class="dot" style="background:#f97316"></span>Dividing</span>
+        <span><span class="dot" style="background:#60a5fa"></span>Merging</span>
+        <span><span class="dot" style="background:#e879f9"></span>Comparing</span>
+        <span><span class="dot" style="background:#334155"></span>Idle</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="ms-canvas"></canvas>
+      </div>
+      <div class="log-panel" id="ms-log">
+        <div class="log-placeholder">Press ▶ Start to begin the visualization…</div>
+      </div>
+    </section>
+
+    <!--  QUICK SORT  -->
+    <section id="quicksort" class="algo-section">
+      <div class="section-header">
+        <div class="title-block">
+          <h2>Quick Sort</h2>
+          <p class="algo-desc">Picks a pivot, partitions elements around it, then recursively sorts each partition in place.</p>
+        </div>
+        <div class="complexity-card">
+          <div class="recurrence">T(n) = T(k) + T(n−k−1) + Θ(n)</div>
+          <div class="tags">
+            <span class="tag green">Best: Ω(n log n)</span>
+            <span class="tag yellow">Avg: Θ(n log n)</span>
+            <span class="tag red">Worst: O(n²)</span>
+            <span class="tag blue">Space: O(log n)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="three-steps">
+        <div class="step-card s-divide">
+          <div class="step-icon">÷</div>
+          <h4>Divide</h4>
+          <p>Choose pivot (last element). Partition so elements ≤ pivot go left, elements > pivot go right.</p>
+        </div>
+        <div class="step-card s-conquer">
+          <div class="step-icon">✦</div>
+          <h4>Conquer</h4>
+          <p>Recursively sort <code>[l..p−1]</code> and <code>[p+1..r]</code>. Base case: size 0 or 1 is already sorted.</p>
+        </div>
+        <div class="step-card s-combine">
+          <div class="step-icon">⊕</div>
+          <h4>Combine</h4>
+          <p>No explicit merge needed! After partitioning, pivot is in its correct position. Combine is trivially free.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn-secondary" id="qs-gen">⟳ New Array</button>
+        <button class="btn-primary" id="qs-play">▶ Start</button>
+        <button class="btn-secondary" id="qs-reset">↺ Reset</button>
+        <div class="speed-control">
+          <label>Speed</label>
+          <input type="range" id="qs-speed" min="100" max="1800" value="700" step="100"/>
+          <span id="qs-speed-val">700ms</span>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><span class="dot" style="background:#f43f5e"></span>Pivot</span>
+        <span><span class="dot" style="background:#60a5fa"></span>Comparing</span>
+        <span><span class="dot" style="background:#4ade80"></span>≤ Pivot</span>
+        <span><span class="dot" style="background:#f97316"></span>&gt; Pivot</span>
+        <span><span class="dot" style="background:#a78bfa"></span>Placed</span>
+        <span><span class="dot" style="background:#334155"></span>Idle</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="qs-canvas"></canvas>
+      </div>
+      <div class="log-panel" id="qs-log">
+        <div class="log-placeholder">Press ▶ Start to begin the visualization…</div>
+      </div>
+    </section>
+
+    <!--  MIN & MAX  -->
+    <section id="minmax" class="algo-section">
+      <div class="section-header">
+        <div class="title-block">
+          <h2>Min &amp; Max Finding</h2>
+          <p class="algo-desc">Simultaneously find minimum and maximum using D&amp;C — only ⌈3n/2⌉ − 2 comparisons vs naive 2(n−1).</p>
+        </div>
+        <div class="complexity-card">
+          <div class="recurrence">T(n) = 2T(n/2) + 2</div>
+          <div class="tags">
+            <span class="tag green">Time: Θ(n)</span>
+            <span class="tag yellow">Comparisons: 3n/2 − 2</span>
+            <span class="tag red">Naive: 2(n−1)</span>
+            <span class="tag blue">Space: O(log n)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="three-steps">
+        <div class="step-card s-divide">
+          <div class="step-icon">÷</div>
+          <h4>Divide</h4>
+          <p>Split the array in half. Recursively find <code>(min, max)</code> of left half and <code>(min, max)</code> of right half.</p>
+        </div>
+        <div class="step-card s-conquer">
+          <div class="step-icon">✦</div>
+          <h4>Conquer</h4>
+          <p>Base: 1 element → <code>min=max=a[i]</code>. Two elements → 1 comparison sets both min and max directly.</p>
+        </div>
+        <div class="step-card s-combine">
+          <div class="step-icon">⊕</div>
+          <h4>Combine</h4>
+          <p>Only 2 comparisons: <code>min(leftMin, rightMin)</code> and <code>max(leftMax, rightMax)</code>. Better than scanning twice naively.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn-secondary" id="mm-gen">⟳ New Array</button>
+        <button class="btn-primary" id="mm-play">▶ Start</button>
+        <button class="btn-secondary" id="mm-reset">↺ Reset</button>
+        <div class="speed-control">
+          <label>Speed</label>
+          <input type="range" id="mm-speed" min="100" max="1800" value="800" step="100"/>
+          <span id="mm-speed-val">800ms</span>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><span class="dot" style="background:#4ade80"></span>Current Min</span>
+        <span><span class="dot" style="background:#f43f5e"></span>Current Max</span>
+        <span><span class="dot" style="background:#60a5fa"></span>Active Range</span>
+        <span><span class="dot" style="background:#e879f9"></span>Comparing</span>
+        <span><span class="dot" style="background:#334155"></span>Idle</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="mm-canvas"></canvas>
+      </div>
+      <div class="result-display" id="mm-result"></div>
+      <div class="log-panel" id="mm-log">
+        <div class="log-placeholder">Press ▶ Start to begin the visualization…</div>
+      </div>
+    </section>
+
+    <!--  LARGEST SUBARRAY -->
+    <section id="subarray" class="algo-section">
+      <div class="section-header">
+        <div class="title-block">
+          <h2>Largest Subarray Sum</h2>
+          <p class="algo-desc">Finds the contiguous subarray with maximum sum. The crossing subarray is checked at every divide step — the key D&amp;C insight.</p>
+        </div>
+        <div class="complexity-card">
+          <div class="recurrence">T(n) = 2T(n/2) + Θ(n)</div>
+          <div class="tags">
+            <span class="tag green">Best: Ω(n log n)</span>
+            <span class="tag yellow">Avg: Θ(n log n)</span>
+            <span class="tag red">Worst: O(n log n)</span>
+            <span class="tag blue">Space: O(log n)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="three-steps">
+        <div class="step-card s-divide">
+          <div class="step-icon">÷</div>
+          <h4>Divide</h4>
+          <p>Split at midpoint. Max subarray lies in left half, right half, or crosses the midpoint — three possibilities.</p>
+        </div>
+        <div class="step-card s-conquer">
+          <div class="step-icon">✦</div>
+          <h4>Conquer</h4>
+          <p>Recursively find max subarray in each half. Base case: a single element is its own max subarray.</p>
+        </div>
+        <div class="step-card s-combine">
+          <div class="step-icon">⊕</div>
+          <h4>Combine</h4>
+          <p>Find max crossing subarray in Θ(n) by scanning outward from mid. Return best of the 3 candidates.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn-secondary" id="sa-gen">⟳ New Array</button>
+        <button class="btn-primary" id="sa-play">▶ Start</button>
+        <button class="btn-secondary" id="sa-reset">↺ Reset</button>
+        <div class="speed-control">
+          <label>Speed</label>
+          <input type="range" id="sa-speed" min="100" max="1800" value="800" step="100"/>
+          <span id="sa-speed-val">800ms</span>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><span class="dot" style="background:#4ade80"></span>Best Found</span>
+        <span><span class="dot" style="background:#f97316"></span>Left Scan</span>
+        <span><span class="dot" style="background:#60a5fa"></span>Right Scan</span>
+        <span><span class="dot" style="background:#e879f9"></span>Crossing</span>
+        <span><span class="dot" style="background:#334155"></span>Idle</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="sa-canvas"></canvas>
+      </div>
+      <div class="result-display" id="sa-result"></div>
+      <div class="log-panel" id="sa-log">
+        <div class="log-placeholder">Press ▶ Start to begin the visualization…</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Design &amp; Analysis of Algorithms · Divide &amp; Conquer Visualizer </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
